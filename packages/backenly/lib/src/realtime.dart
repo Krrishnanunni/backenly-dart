@@ -40,6 +40,7 @@ class RealtimeModule {
   bool _loopRunning = false;
   Timer? _reconnectTimer;
   Completer<void>? _wakeupCompleter;
+  Completer<void>? _activeStreamDone;
   StreamSubscription<String>? _activeLineSub;
 
   RealtimeModule(this._transport);
@@ -185,6 +186,11 @@ class RealtimeModule {
       );
 
   Future<void> _closeActiveStream() async {
+    final done = _activeStreamDone;
+    _activeStreamDone = null;
+    if (done != null && !done.isCompleted) {
+      done.complete();
+    }
     final sub = _activeLineSub;
     _activeLineSub = null;
     if (sub != null) {
@@ -361,6 +367,7 @@ class RealtimeModule {
 
           final parser = SseEventParser();
           final done = Completer<void>();
+          _activeStreamDone = done;
           final lines = streamed.stream
               .transform(utf8.decoder)
               .transform(const LineSplitter());
