@@ -1,0 +1,27 @@
+# build output and tool caches
+.dart_tool/
+.packages
+build/
+doc/api/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# a library does not commit its lockfile
+pubspec.lock
+
+# coverage
+coverage/
+
+# env and secrets (never commit real values; only *.example may be tracked)
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
